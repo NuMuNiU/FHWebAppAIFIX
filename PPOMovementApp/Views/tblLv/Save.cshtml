@@ -1,0 +1,277 @@
+﻿@using HRMApp.Models
+@model HRMApp.Models.tblLv
+
+@{
+    ViewBag.Title = "Leave Application";
+    //Layout = null;
+}
+
+<link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<h3 class="w3-center w3-blue-gray w3-card">Leave Application</h3>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="row">
+            <div class="col-sm-6">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ApFrmDt, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.ApFrmDt, new { @class = "form-control", id = "fromDate" })
+                        @Html.ValidationMessageFor(model => model.ApFrmDt, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ApToDt, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.ApToDt, new { @class = "form-control", id = "toDate" })
+                        @Html.ValidationMessageFor(model => model.ApToDt, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ApDay, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.ApDay, new { @class = "form-control", id = "days", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ApDay, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LType, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.LType, new SelectList(ViewBag.types, "LvType", "LvType"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.LType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LRes, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(model => model.LRes, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.LRes, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-sm-6">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>CL</th>
+                            <th>SL</th>
+                            <th>EL</th>
+                            <th>ML</th>
+                            <th>OL</th>
+                            <th>LWP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>TOTAL</b></td>
+                            <td>@ViewBag.leaveBalance.CL</td>
+                            <td>@ViewBag.leaveBalance.SL</td>
+                            <td>@ViewBag.leaveBalance.EL</td>
+                            <td>@ViewBag.leaveBalance.ML</td>
+                            <td>@ViewBag.leaveBalance.OL</td>
+                            <td>@ViewBag.leaveBalance.LWP</td>
+                        </tr>
+                        <tr>
+                            <td><b>ENJOY</b></td>
+                            <td>@ViewBag.leaveBalance.CLE</td>
+                            <td>@ViewBag.leaveBalance.SLE</td>
+                            <td>@ViewBag.leaveBalance.ELE</td>
+                            <td>@ViewBag.leaveBalance.MLE</td>
+                            <td>@ViewBag.leaveBalance.OLE</td>
+                            <td>@ViewBag.leaveBalance.LWPE</td>
+                        </tr>
+                        <tr>
+                            <td><b>BALANCE</b></td>
+                            <td>@ViewBag.leaveBalance.CLB</td>
+                            <td>@ViewBag.leaveBalance.SLB</td>
+                            <td>@ViewBag.leaveBalance.ELB</td>
+                            <td>@ViewBag.leaveBalance.MLB</td>
+                            <td>@ViewBag.leaveBalance.OLB</td>
+                            <td>@ViewBag.leaveBalance.LWPB</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Apply" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+}
+
+@if (ViewBag.alert != null)
+{
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header alert-@ViewBag.alert.Type">
+                    <button id="close1" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@ViewBag.alert.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3 style="color: @ViewBag.alert.Color">@ViewBag.alert.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="close2" class="btn btn-@ViewBag.alert.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal -->
+}
+
+
+@if (ViewBag.alert3 != null)
+{
+    <div class="form-group alert alert-@ViewBag.alert.Type alert-dismissable fade in" id="alertbox" style="width: 50%">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong>@ViewBag.alert.Type! &nbsp; @ViewBag.eid &nbsp; @ViewBag.alert.Message </strong>
+    </div>
+}
+<table id="myTable" class="table table-bordered display">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ApFrmDt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApToDt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ApDay)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LRes)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (tblLv leave in ViewBag.leaveDetails)
+        {
+            <tr>
+                <td>
+                    @leave.ApFrmDt.ToString("dd-MMM-yyyy")
+                </td>
+                <td>
+                    @leave.ApToDt.ToString("dd-MMM-yyyy")
+                </td>
+                <td>
+                    @leave.ApDay
+                </td>
+                <td>
+                    @leave.LType
+                </td>
+                <td>
+                    @leave.LRes
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section scripts
+{
+
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script>
+        $().ready(function () {
+            $("#fromDate").datepicker({
+                format: "dd-M-yyyy",
+                weekStart: 0,
+                todayBtn: "linked",
+                daysOfWeekHighlighted: "5,6",
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            $("#toDate").datepicker({
+                format: "dd-M-yyyy",
+                weekStart: 0,
+                todayBtn: "linked",
+                daysOfWeekHighlighted: "5,6",
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            $("#fromDate").val("@DateTime.Today.ToString("dd-MMM-yyyy")");
+            $("#toDate").val("@DateTime.Today.ToString("dd-MMM-yyyy")");
+
+            //$('#eid').focus();
+            $("#eid").val("");
+            ////$('#alertbox').hide(2000);
+
+            //document.getElementById("#eid").focus();
+            //document.getElementById("eid").val("ds");
+
+            $("#fromDate").change(function() {
+                var start = new Date($("#fromDate").val());
+                var end = new Date($("#toDate").val());
+                var diff = new Date(end - start);
+                var days = diff / 1000 / 60 / 60 / 24;
+                $("#days").val(days+1);
+            });
+
+            $("#toDate").change(function () {
+                var start = new Date($("#fromDate").val());
+                var end = new Date($("#toDate").val());
+                var diff = new Date(end - start);
+                var days = diff / 1000 / 60 / 60 / 24;
+                $("#days").val(days + 1);
+            });
+
+            $('#myTable').DataTable();
+
+        });
+    </script>
+
+    @if (ViewBag.alert != null)
+    {
+        <script>
+            $(window).on('load', function () {
+                $('#myModal').modal('show');
+                $('#id01').style.display = 'block';
+            });
+
+                    //$(document).ready(function(){
+                    //    $("input[type=text]").each(function(){
+                    //        $(this).val("");
+                    //    });
+                    //});
+        </script>
+    }
+}
+

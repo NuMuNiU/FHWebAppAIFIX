@@ -1,0 +1,166 @@
+﻿@using HRMApp.Models
+@model HRMApp.Models.CatItem
+
+@{
+    ViewBag.Title = "Save";
+}
+<link href="~/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<h2>Save</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Cat, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Cat, new SelectList(ViewBag.catList, "CatName", "CatName"), "-- Select --", new { @class = "form-control",id="cat"})
+                @Html.ValidationMessageFor(model => model.Cat, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Item, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Item, new { @class = "form-control", id = "item" })
+                @Html.ValidationMessageFor(model => model.Item, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <input type="text" id="id" name="id" style="display: none;" />
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" name="submit" value="Save" class="btn btn-default" />
+                <input type="submit" name="submit" value="Edit" class="btn btn-default" />
+                <input type="submit" name="submit" value="Delete" class="btn btn-default" />
+            </div>
+        </div>
+    </div>
+
+}
+
+
+<table id="myTable" class="table table-bordered table-hover" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Catagory</th>
+            <th>Item</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (ViewBag.itemList != null)
+        {
+            foreach (CatItem item in ViewBag.itemList)
+            {
+        <tr>
+            <td>@item.ID</td>
+            <td>@item.Cat</td>
+            <td>@item.Item</td>
+        </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.alert != null)
+{
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header alert-@ViewBag.alert.Type">
+                    <button id="close1" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@ViewBag.alert.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3 style="color: @ViewBag.alert.Color">@ViewBag.alert.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="close2" class="btn btn-@ViewBag.alert.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal -->
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script>
+        $().ready(function () {
+            $('#myTable').DataTable({
+                "columnDefs": [
+                    {
+                        "targets": [0],
+                        "visible": false,
+                        "searchable": false,
+                        "orderable": false
+                    }
+                ],
+                "order": [[1, "asc"], [2, "asc"]]
+
+            } );
+
+            ///////
+            var table = $('#myTable').DataTable();
+            var data = "";
+
+            $("#id").val("");
+            $("#cat").val("");
+            $("#item").val("");
+
+            $('#myTable tbody').on( 'click', 'tr', function () {
+                if ( $(this).hasClass('selected') ) {
+                    $(this).removeClass('selected');
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                }
+                data = table.row(this).data();
+
+                $("#cat").val(data[1]);
+                $("#item").val(data[2]);
+
+                $("#id").val(data[0]);
+
+            } );
+
+
+            //$('#button').click( function () {
+            //    table.row('.selected').remove().draw(false);
+            //} );
+            ////////
+        });
+    </script>
+
+    @if (ViewBag.alert != null)
+    {
+        <script>
+            $(window).on('load', function () {
+                $('#myModal').modal('show');
+                $('#id01').style.display = 'block';
+            });
+
+                                    //$(document).ready(function(){
+                                    //    $("input[type=text]").each(function(){
+                                    //        $(this).val("");
+                                    //    });
+                                    //});
+        </script>
+
+
+    }
+}

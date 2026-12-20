@@ -1,0 +1,309 @@
+﻿@using HRMApp.Models.ViewModels
+@model HRMApp.Models.Movement
+
+@{
+    ViewBag.Title = "Send";
+}
+
+<link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+<link href="~/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h3 class="w3-center w3-blue-gray w3-card">Send Movement</h3>
+        <div class="row">
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EnrollNo, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.EnrollNo, new { @class = "form-control", id = "EnrollNo", autofocus = "autofocus" })
+                    @Html.ValidationMessageFor(model => model.EnrollNo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <input type="text" id="rcvMoveId" name="rcvMoveId" style="display: none;" />
+
+            <div class="col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvFrom, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <input type="text" id="RcvFromName" class="form-control" readonly="readonly" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvNote, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <input type="text" id="RcvNote" class="form-control" readonly="readonly" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvSts, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <input type="text" id="RcvSts" class="form-control" readonly="readonly" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvReason, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <input type="text" id="RcvReason" class="form-control" readonly="readonly" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvDate, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <input type="text" id="RcvDate" class="form-control" readonly="readonly" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentTo, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentTo, new SelectList(ViewBag.userList, "UserId", "UserName"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentTo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentNote, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.SentNote, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentNote, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentSts, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentSts, new SelectList(ViewBag.stsList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentSts, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentReason, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentReason, new SelectList(ViewBag.reasonList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentReason, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentDate, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.SentDate, new { @class = "form-control", id = "SentDate" })
+                        @Html.ValidationMessageFor(model => model.SentDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EnrollSts, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.EnrollSts, new SelectList(ViewBag.enrollstsList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.EnrollSts, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-5 col-md-10">
+                    <input type="submit" value="Save" class="w3-btn w3-blue-gray w3-round w3-hover-blue" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+}
+
+@if (ViewBag.alert2 != null)
+{
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header alert-@ViewBag.alert.Type">
+                    <button id="close1" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@ViewBag.alert.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3 style="color: @ViewBag.alert.Color">@ViewBag.alert.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="close2" class="btn btn-@ViewBag.alert.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal -->
+}
+
+@if (ViewBag.alert != null)
+{
+    <div class="form-group alert alert-@ViewBag.alert.Type alert-dismissable fade in" id="alertbox" style="width: 50%">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong>@ViewBag.alert.Type! &nbsp; @ViewBag.eid &nbsp; @ViewBag.alert.Message </strong>
+    </div>
+}
+
+<table id="myTable" class="table table-bordered table-hover" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Enroll No</th>
+            <th>Send By</th>
+            <th>Send Date</th>
+            <th>Note</th>
+            <th>Status</th>
+            <th>Reason</th>
+            <th>Enroll Sts</th>
+            <th>SentBy</th>
+        </tr>
+    </thead>
+    @*<tfoot>
+            <tr>
+                <th>ID</th>
+                <th>Enroll No</th>
+                <th>Send By</th>
+                <th>Send Date</th>
+                <th>Note</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th>Enroll Sts</th>
+            </tr>
+        </tfoot>*@
+    <tbody>
+        @if (ViewBag.movementList != null)
+        {
+            foreach (ViewMovement movement in ViewBag.movementList)
+            {
+                <tr>
+                    <td>@movement.MoveId</td>
+                    <td>@movement.EnrollNo</td>
+                    <td>@movement.SentByName</td>
+                    <td>@movement.SentDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@movement.SentNote</td>
+                    <td>@movement.SentSts</td>
+                    <td>@movement.SentReason</td>
+                    <td>@movement.EnrollSts</td>
+                    <td>@movement.SentBy</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>document.getElementById("RcvFromName").value = "@ViewBag.RcvFromName";</script>
+    <script>document.getElementById("RcvDate").value = "@ViewBag.RcvDate";</script>
+    <script>document.getElementById("RcvNote").value = "@ViewBag.RcvNote";</script>
+    <script>document.getElementById("RcvSts").value = "@ViewBag.RcvSts";</script>
+    <script>document.getElementById("RcvReason").value = "@ViewBag.RcvReason";</script>
+
+    <script>
+        $().ready(function() {
+            $("#SentDate").datepicker({
+                format: "dd-M-yyyy",
+                weekStart: 0,
+                todayBtn: "linked",
+                daysOfWeekHighlighted: "5,6",
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            $("#EnrollNo").val("");
+            $('#myTable').DataTable({
+                "columnDefs": [
+                    {
+                        "targets": [0],
+                        "visible": false,
+                        "searchable": false
+                    },
+                    {
+                        "targets": [8],
+                        "visible": false,
+                        "searchable": false
+                    }
+                ]
+            });
+
+            //$("#SentDate").val("@DateTime.Today.ToString("dd-MMM-yyyy")");
+
+            ///////
+            var table = $('#myTable').DataTable();
+            var data = "";
+
+            $('#myTable tbody').on('click',
+                'tr',
+                function() {
+                    if ($(this).hasClass('selected')) {
+                        $(this).removeClass('selected');
+                    } else {
+                        table.$('tr.selected').removeClass('selected');
+                        $(this).addClass('selected');
+                    }
+                    data = table.row(this).data();
+
+                    $("#EnrollNo").val("");
+                    $("#RcvFrom").val("");
+                    $("#RcvDate").val("");
+                    $("#RcvNote").val("");
+                    $("#RcvSts").val("");
+                    $("#RcvReason").val("");
+
+                    $("#EnrollNo").val(data[1]);
+                    $("#RcvFrom").val(data[8]);
+                    $("#RcvDate").val(data[3]);
+                    $("#RcvNote").val(data[4]);
+                    $("#RcvSts").val(data[5]);
+                    $("#RcvReason").val(data[6]);
+                    $("#RcvFromName").val(data[2]);
+                    $("#rcvMoveId").val(data[0]);
+
+                });
+
+
+            //$('#button').click( function () {
+            //    table.row('.selected').remove().draw(false);
+            //} );
+            ////////
+        });
+    </script>
+
+    @if (ViewBag.alert != null)
+    {
+        <script>
+            $(window).on('load',
+                function () {
+                    $('#myModal').modal('show');
+                    $('#id01').style.display = 'block';
+                });
+
+                                                                            //$(document).ready(function(){
+                                                                            //    $("input[type=text]").each(function(){
+                                                                            //        $(this).val("");
+                                                                            //    });
+                                                                            //});
+        </script>
+
+
+    }
+}

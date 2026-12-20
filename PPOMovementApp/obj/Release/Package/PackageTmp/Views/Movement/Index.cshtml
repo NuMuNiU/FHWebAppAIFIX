@@ -1,0 +1,120 @@
+﻿@model IEnumerable<HRMApp.Models.ViewModels.ViewMovement>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<h2>Movement List</h2>
+
+<table id="myTable" class="table table-bordered table-hover" cellspacing="0" width="100%">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.EnrollNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvFromName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvNote)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvSts)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvReason)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentToName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentNote)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentSts)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentReason)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EnrollSts)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SentByName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.RcvYN)
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EnrollNo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvFromName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvNote)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvSts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvReason)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentToName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentNote)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentSts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentReason)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EnrollSts)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SentByName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RcvYN)
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@section scripts
+{
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("div").removeClass("container");
+            $('#myTable').DataTable();
+        });
+    </script>
+}

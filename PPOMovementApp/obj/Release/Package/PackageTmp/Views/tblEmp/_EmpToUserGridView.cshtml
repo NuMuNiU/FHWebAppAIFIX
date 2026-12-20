@@ -1,0 +1,63 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "GridView1";
+        settings.CallbackRouteValues = new { Controller = "tblEmp", Action = "EmpToUserGridView" };
+
+        //settings.CommandColumn.Visible = true;
+
+        settings.KeyFieldName = "EmpID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        //////////////
+        settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+        ///////////////
+
+        /////
+        settings.SettingsSearchPanel.Visible = true;
+        settings.Settings.ShowHeaderFilterButton = true;
+        settings.Settings.ShowFilterRowMenu = true;
+        /////
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("EmpID");
+        settings.Columns.Add("EmpName");
+        settings.Columns.Add("Desig");
+        settings.Columns.Add("Dept");
+        settings.Columns.Add("Sect");
+        //settings.Columns.Add("SftName");
+        settings.Columns.Add("JoinDt");
+        settings.Columns.Add("EmpType");
+
+
+        settings.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "EmpID");
+        settings.Settings.ShowGroupPanel = true;
+
+        settings.TotalSummary.Add(DevExpress.Data.SummaryItemType.Count, "EmpID");
+        settings.Settings.ShowFooter = true;
+
+        //settings.ClientSideEvents.SelectionChanged = "SelectionChanged";
+        settings.ClientSideEvents.SelectionChanged = "function(s,e){ s.GetSelectedFieldValues('EmpID', OnGetValues); }";
+        settings.ClientSideEvents.FocusedRowChanged = "function(s,e){ s.GetSelectedFieldValues('EmpID', OnGetValues); }";
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+

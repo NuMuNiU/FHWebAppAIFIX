@@ -1,0 +1,126 @@
+@using System.Web.UI.WebControls
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "grid";
+        settings.CallbackRouteValues = new { Controller = "Movement", Action = "GridViewPartial" };
+
+
+        settings.KeyFieldName = "MoveId";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        //settings.SettingsBehavior.AutoExpandAllGroups = true;
+        settings.SettingsBehavior.MergeGroupsMode = GridViewMergeGroupsMode.Always;
+        settings.Settings.ShowGroupedColumns = true;
+
+
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+        ///// FOR COLUMN CHOOSE
+        //settings.Width = Unit.Percentage(100);
+        settings.SettingsBehavior.EnableCustomizationWindow = true;
+        ///// FOR COLUMN CHOOSE
+
+        /////
+        settings.SettingsSearchPanel.Visible = true;
+        settings.Settings.ShowHeaderFilterButton = true;
+        settings.Settings.ShowFilterRowMenu = true;
+        /////
+
+        settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Settings.HorizontalScrollBarMode = ScrollBarMode.Visible;
+        settings.Width = System.Web.UI.WebControls.Unit.Percentage(135);
+
+        settings.SettingsResizing.ColumnResizeMode = ColumnResizeMode.Control;
+        settings.SettingsResizing.Visualization = ResizingMode.Live;
+        //settings.SettingsPager.PageSize = 50;
+
+        settings.KeyboardSupport = true;
+
+        settings.Columns.Add("EnrollNo").GroupIndex=0;
+        settings.Columns.Add("RcvNote").Visible = false;
+        settings.Columns.Add("RcvSts");
+        settings.Columns.Add("RcvReason");
+        settings.Columns.Add("RcvDate");
+        settings.Columns.Add("SentNote").Visible = false;
+        settings.Columns.Add("SentSts");
+        settings.Columns.Add("SentReason");
+        settings.Columns.Add("SentDate");
+        settings.Columns.Add("SentByName");
+        settings.Columns.Add("RcvFromName");
+        settings.Columns.Add("SentToName");
+        settings.Columns.Add("RcvYN");
+        settings.Columns.Add("EnrollSts").GroupIndex = 1;
+
+        ///////
+        foreach (GridViewDataColumn column in settings.Columns)
+        {
+            column.Settings.HeaderFilterMode = HeaderFilterMode.CheckedList;
+            if (column.FieldName== "RcvDate" || column.FieldName == "SentDate")
+            {
+                column.SettingsHeaderFilter.Mode=GridHeaderFilterMode.DateRangePicker;
+            }
+        }
+        /////////
+        settings.SettingsPopup.HeaderFilter.Height = Unit.Pixel(400);
+        //settings.SettingsPopup.HeaderFilter.Width = GetHeaderFilterPopupWidth();
+        settings.SettingsPopup.HeaderFilter.Width = Unit.Pixel(350);
+        //settings.SettingsPopup.HeaderFilter.SettingsAdaptivity.Mode = PopupControlAdaptivityMode.OnWindowInnerWidth;
+        //settings.SettingsPopup.HeaderFilter.SettingsAdaptivity.SwitchAtWindowInnerWidth = 768;
+        //////// 
+
+        settings.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "EnrollNo");
+        settings.Settings.ShowGroupPanel = true;
+
+        settings.TotalSummary.Add(DevExpress.Data.SummaryItemType.Count, "EnrollNo");
+        settings.Settings.ShowFooter = true;
+
+        settings.Toolbars.Add(t =>
+        {
+            t.EnableAdaptivity = true;
+            t.Items.Add(GridViewToolbarCommand.ExportToPdf);
+            //t.Items.Add(GridViewToolbarCommand.ExportToXls);
+            t.Items.Add(GridViewToolbarCommand.ExportToXlsx);
+            t.Items.Add(GridViewToolbarCommand.ExportToDocx);
+            //t.Items.Add(GridViewToolbarCommand.ExportToRtf);
+            //t.Items.Add(GridViewToolbarCommand.ExportToCsv);
+        });
+
+        // Export-specific settings  
+        settings.SettingsExport.ExportSelectedRowsOnly = false;
+        settings.SettingsExport.FileName = "Movement Report " + DateTime.Now.ToString("d-M-yy H.m.s") + ".pdf";
+        settings.SettingsExport.PaperKind = System.Drawing.Printing.PaperKind.Legal;
+
+        settings.SettingsExport.LeftMargin = 1;
+        settings.SettingsExport.RightMargin = 1;
+
+        settings.SettingsExport.Landscape = true;
+
+        settings.SettingsExport.RenderBrick = (sender, e) =>
+        {
+            if (e.RowType == GridViewRowType.Data && e.VisibleIndex % 2 == 0)
+                e.BrickStyle.BackColor = System.Drawing.Color.FromArgb(0xEE, 0xEE, 0xEE);
+        };
+
+        settings.SettingsExport.EnableClientSideExportAPI = true;
+        settings.SettingsExport.ExcelExportMode = DevExpress.Export.ExportType.WYSIWYG;
+        ////////
+
+        ///// FOR COLUMN CHOOSE
+        settings.ClientSideEvents.CustomizationWindowCloseUp = "grid_CustomizationWindowCloseUp";
+        ///// FOR COLUMN CHOOSE
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

@@ -1,0 +1,90 @@
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "GridView";
+        settings.CallbackRouteValues = new { Controller = "tblLv", Action = "NewLeaveAppGridView" };
+
+        settings.KeyFieldName = "ID";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+//////////////
+settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+///////////////
+
+/////
+settings.SettingsSearchPanel.Visible = true;
+        settings.Settings.ShowHeaderFilterButton = true;
+        settings.Settings.ShowFilterRowMenu = true;
+/////
+
+settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("ID").Visible = false;
+        settings.Columns.Add("EmpID");
+        settings.Columns.Add("EmpName");
+        settings.Columns.Add("Desig");
+        settings.Columns.Add("Sect");
+//settings.Columns.Add("JoinDt");
+//settings.Columns.Add("Act");
+//settings.Columns.Add("EmpType");
+settings.Columns.Add("ApFrmDt");
+        settings.Columns.Add("ApToDt");
+        settings.Columns.Add("ApDay");
+        settings.Columns.Add("LType");
+//settings.Columns.Add(c => { c.FieldName = "Balance"; c.Caption = "Balance"; c.PropertiesEdit.DisplayFormatString = "0.##"; });
+
+settings.Columns.Add("LRes");
+//settings.Columns.Add("IssBy");
+settings.Columns.Add("IssuerName");
+//settings.Columns.Add("AppYN");
+settings.Columns.Add("IssRem");
+
+//Balnace Show
+settings.Columns.Add(column =>
+{
+    column.Caption = "Balance";
+    column.Width = 80;
+    column.Settings.AllowSort = DevExpress.Utils.DefaultBoolean.False;
+    column.Settings.AllowHeaderFilter = DevExpress.Utils.DefaultBoolean.False;
+    column.Settings.AllowAutoFilter = DevExpress.Utils.DefaultBoolean.False;
+
+    column.SetDataItemTemplateContent(c =>
+    {
+        var empId = System.Web.UI.DataBinder.Eval(c.DataItem, "EmpID");
+        var url = Url.Action("LeaveBalance", "tblLv", new { empId = empId });
+
+        ViewContext.Writer.Write(
+            "<a href='" + url + "' target='_blank' class='btn btn-xs btn-success' " +
+            "onclick='event.stopPropagation();'>Balance</a>");
+    });
+});
+
+        settings.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "ID");
+        settings.Settings.ShowGroupPanel = true;
+
+        settings.TotalSummary.Add(DevExpress.Data.SummaryItemType.Count, "ID");
+        settings.Settings.ShowFooter = true;
+
+//settings.ClientSideEvents.SelectionChanged = "SelectionChanged";
+settings.ClientSideEvents.SelectionChanged = "function(s,e){ s.GetSelectedFieldValues('ID', OnGetValues); }";
+        settings.ClientSideEvents.FocusedRowChanged = "function(s,e){ s.GetSelectedFieldValues('ID', OnGetValues); }";
+//
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()

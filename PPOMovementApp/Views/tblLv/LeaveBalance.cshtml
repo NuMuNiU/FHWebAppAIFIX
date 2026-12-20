@@ -1,0 +1,152 @@
+﻿@using HRMApp.Models
+@model HRMApp.Models.tblLv
+
+@{
+    ViewBag.Title = "Leave Balance";
+    Layout = null;
+}
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Asian HRM</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link href="~/Content/w3.css" rel="stylesheet" />
+    <link href="~/Content/w3-theme-blue-grey.css" rel="stylesheet" />
+    <link href="~/Content/css.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+    <style>
+        html, body, h1, h2, h3, h4, h5 {
+            font-family: "Open Sans", sans-serif
+        }
+    </style>
+
+</head>
+
+<div class="container body-content">
+
+    <div>
+        <div class="form-group">
+            <label class="control-label col-md-2">Emp Code</label>
+            <div class="col-md-10">
+                @*<input class="form-control" type="text" value="@ViewBag.empDetails.EmpID" />*@
+                <label class="control-label col-md-12">:&nbsp; @ViewBag.empDetails.EmpID</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Name</label>
+            <div class="col-md-10">
+                @*<input class="form-control" type="text" value="@ViewBag.empDetails.EmpName" />*@
+                <label class="control-label col-md-12">:&nbsp; @ViewBag.empDetails.EmpName</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Designation</label>
+            <div class="col-md-10">
+                @*<input class="form-control" type="text" value="@ViewBag.empDetails.Desig" />*@
+                <label class="control-label col-md-12">:&nbsp; @ViewBag.empDetails.Desig</label>
+            </div>
+        </div>
+
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <h3 class="w3-center w3-blue-gray w3-card">Leave Balance</h3>
+
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>CL</th>
+                <th>SL</th>
+                <th>EL</th>
+                <th>ML</th>
+                <th>OL</th>
+                <th>LWP</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>TOTAL</b></td>
+                <td>@ViewBag.leaveBalance.CL</td>
+                <td>@ViewBag.leaveBalance.SL</td>
+                <td>@ViewBag.leaveBalance.EL</td>
+                <td>@ViewBag.leaveBalance.ML</td>
+                <td>@ViewBag.leaveBalance.OL</td>
+                <td>@ViewBag.leaveBalance.LWP</td>
+            </tr>
+            <tr>
+                <td><b>ENJOY</b></td>
+                <td>@ViewBag.leaveBalance.CLE</td>
+                <td>@ViewBag.leaveBalance.SLE</td>
+                <td>@ViewBag.leaveBalance.ELE</td>
+                <td>@ViewBag.leaveBalance.MLE</td>
+                <td>@ViewBag.leaveBalance.OLE</td>
+                <td>@ViewBag.leaveBalance.LWPE</td>
+            </tr>
+            <tr>
+                <td><b>BALANCE</b></td>
+                <td>@ViewBag.leaveBalance.CLB</td>
+                <td>@ViewBag.leaveBalance.SLB</td>
+                <td>@ViewBag.leaveBalance.ELB</td>
+                <td>@ViewBag.leaveBalance.MLB</td>
+                <td>@ViewBag.leaveBalance.OLB</td>
+                <td>@ViewBag.leaveBalance.LWPB</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="w3-center w3-blue-gray w3-card">Leave Details</h3>
+
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApFrmDt)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApToDt)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApDay)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LRes)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (tblLv leave in ViewBag.leaveDetails)
+            {
+                <tr>
+                    <td>
+                        @leave.ApFrmDt.ToString("dd-MMM-yyyy")
+                    </td>
+                    <td>
+                        @leave.ApToDt.ToString("dd-MMM-yyyy")
+                    </td>
+                    <td>
+                        @leave.ApDay
+                    </td>
+                    <td>
+                        @leave.LType
+                    </td>
+                    <td>
+                        @leave.LRes
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

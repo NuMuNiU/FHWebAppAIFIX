@@ -1,0 +1,225 @@
+﻿@model IEnumerable<HRMApp.Models.TblLvApp>
+
+@{
+    ViewBag.Title = "My Leave Applications";
+}
+
+<style>
+    .status-applied {
+        background-color: #e3f2fd !important;
+    }
+    /* light blue  */
+    .status-issued {
+        background-color: #fff8e1 !important;
+    }
+    /* light amber */
+    .status-approved {
+        background-color: #e8f5e9 !important;
+    }
+    /* light green */
+    .status-rejected {
+        background-color: #ffebee !important;
+    }
+    /* light red   */
+    .status-inputed {
+        background-color: #ede7f6 !important;
+    }
+    /* light purple*/
+
+    .status-badge {
+        padding: 2px 10px;
+        border-radius: 10px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .badge-applied {
+        background-color: #1976d2;
+    }
+
+    .badge-issued {
+        background-color: #f9a825;
+    }
+
+    .badge-approved {
+        background-color: #2e7d32;
+    }
+
+    .badge-rejected {
+        background-color: #c62828;
+    }
+
+    .badge-inputed {
+        background-color: #5e35b1;
+    }
+
+    .status-cancelled {
+        background-color: #eeeeee !important;
+        color: #757575;
+    }
+
+    .badge-cancelled {
+        background-color: #757575;
+    }
+</style>
+
+<h2>My Leave Applications</h2>
+
+@*@if (TempData["alert"] != null)
+    {
+        var a = (HRMApp.Models.Alert)TempData["alert"];
+        <div class="alert alert-@a.Type alert-dismissable" style="width: 50%">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            <strong>@a.Message</strong>
+        </div>
+    }*@
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.ApFrmDt)</th>
+        <th>@Html.DisplayNameFor(model => model.ApToDt)</th>
+        <th>@Html.DisplayNameFor(model => model.ApDay)</th>
+        <th>@Html.DisplayNameFor(model => model.LType)</th>
+        <th>@Html.DisplayNameFor(model => model.LRes)</th>
+        <th>@Html.DisplayNameFor(model => model.IssYN)</th>
+        <th>@Html.DisplayNameFor(model => model.IssRem)</th>
+        <th>@Html.DisplayNameFor(model => model.AppYN)</th>
+        <th>@Html.DisplayNameFor(model => model.AppRem)</th>
+        <th>@Html.DisplayNameFor(model => model.InputYN)</th>
+        <th>@Html.DisplayNameFor(model => model.Status)</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        string status = (item.Status ?? "").Trim().ToLower();
+        string cls = "";
+        switch (status)
+        {
+            case "applied": cls = "applied"; break;
+            case "issued": cls = "issued"; break;
+            case "approved": cls = "approved"; break;
+            case "rejected": cls = "rejected"; break;
+            case "inputed":
+            case "inputted": cls = "inputed"; break;
+            case "cancelled": cls = "cancelled"; break;
+        }
+
+        <tr class="@(cls != "" ? "status-" + cls : "")">
+            <td>@Html.DisplayFor(modelItem => item.ApFrmDt)</td>
+            <td>@Html.DisplayFor(modelItem => item.ApToDt)</td>
+            <td>@Html.DisplayFor(modelItem => item.ApDay)</td>
+            <td>@Html.DisplayFor(modelItem => item.LType)</td>
+            <td>@Html.DisplayFor(modelItem => item.LRes)</td>
+            <td>@Html.DisplayFor(modelItem => item.IssYN)</td>
+            <td>@Html.DisplayFor(modelItem => item.IssRem)</td>
+            <td>@Html.DisplayFor(modelItem => item.AppYN)</td>
+            <td>@Html.DisplayFor(modelItem => item.AppRem)</td>
+            <td>@Html.DisplayFor(modelItem => item.InputYN)</td>
+            <td>
+                @if (cls != "")
+                {
+                    <span class="status-badge badge-@cls">@item.Status</span>
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => item.Status)
+                }
+            </td>
+
+            @*<td>
+                    @if (status == "applied")
+                    {
+                        using (Html.BeginForm("Cancel", "tblLv", FormMethod.Post, new { style = "margin:0;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.ID" />
+                            <input type="submit" value="Cancel Application" class="btn btn-danger btn-xs"
+                                   onclick="return confirm('Cancel this leave application?');" />
+                        }
+                    }
+                </td>*@
+
+            <td>
+                @if (status == "applied")
+                {
+                    <button type="button" class="btn btn-danger btn-xs btn-cancel"
+                            data-id="@item.ID"
+                            data-info="@item.ApFrmDt.ToString("dd-MMM-yyyy") to @item.ApToDt.ToString("dd-MMM-yyyy") (@item.ApDay day(s), @item.LType)">
+                        Cancel Application
+                    </button>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<div class="modal fade" id="cancelModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @using (Html.BeginForm("Cancel", "tblLv", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" id="cancelId" />
+
+                <div class="modal-header alert-danger">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Cancel Application</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h4>Are you sure you want to cancel this leave application?</h4>
+                    <p id="cancelInfo" style="font-weight: bold;"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">No</button>
+                    <button type="submit" class="btn btn-danger">Yes, Cancel It</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+@if (TempData["alert"] != null)
+{
+    var a = (HRMApp.Models.Alert)TempData["alert"];
+
+    <div class="modal fade" id="resultModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header alert-@a.Type">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@a.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3>@a.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-@a.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts
+{
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>
+        $(document).on('click', '.btn-cancel', function () {
+            $('#cancelId').val($(this).data('id'));
+            $('#cancelInfo').text($(this).data('info'));
+            $('#cancelModal').modal('show');
+        });
+    </script>
+
+    @if (TempData["alert"] != null)
+    {
+        <script>
+            $(window).on('load', function () {
+                $('#resultModal').modal('show');
+            });
+        </script>
+    }
+}

@@ -1,0 +1,213 @@
+﻿@using HRMApp.Models
+@using HRMApp.Models.ViewModels
+@model HRMApp.Models.ViewModels.VwLvApp
+
+@{
+    ViewBag.Title = "Leave Applications";
+}
+<link href="~/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<h2>User</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmpID, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.EmpID, new { @class = "form-control", id = "empID" })
+                @Html.ValidationMessageFor(model => model.EmpID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmpName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.EmpName, new { @class = "form-control", id = "empName" })
+                @Html.ValidationMessageFor(model => model.EmpName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @if (System.Web.HttpContext.Current.Session["Auth"].ToString() == "IssBy")
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.IssRem, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.IssRem, new { @class = "form-control", id = "appRem" })
+                    @Html.ValidationMessageFor(model => model.IssRem, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        }
+        else if (System.Web.HttpContext.Current.Session["Auth"].ToString() == "AppBy")
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.AppRem, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.AppRem, new { @class = "form-control", id = "appRem" })
+                    @Html.ValidationMessageFor(model => model.AppRem, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        }
+
+        <input type="text" id="id" name="id" style="display: none;" />
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" name="submit" value="SAVE" class="btn btn-default" />
+            </div>
+        </div>
+
+    </div>
+}
+
+<table id="myTable" class="table table-bordered table-hover" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Section</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Day</th>
+            <th>Type</th>
+            <th>Reason</th>
+            <th>Remarks</th>
+            <th>Balance</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @if (ViewBag.lvAppList != null)
+        {
+            foreach (VwLvApp lvApp in ViewBag.lvAppList)
+            {
+                <tr>
+                    <td>@lvApp.ID</td>
+                    <td>@lvApp.EmpID</td>
+                    <td>@lvApp.EmpName</td>
+                    <td>@lvApp.Desig</td>
+                    <td>@lvApp.Sect</td>
+                    <td>@lvApp.ApFrmDt.ToString("d-MMM-yy")</td>
+                    <td>@lvApp.ApToDt.ToString("d-MMM-yy")</td>
+                    <td>@lvApp.ApDay</td>
+                    <td>@lvApp.LType</td>
+                    <td>@lvApp.LRes</td>
+                    <td>@lvApp.IssRem</td>
+                    <td>
+                        <a href="@Url.Action("LeaveBalance", "tblLv", new { empId = lvApp.EmpID })" target="_blank" class="btn btn-sm btn-success">Balance</a>
+                    </td>
+
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.alert != null)
+{
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header alert-@ViewBag.alert.Type">
+                    <button id="close1" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@ViewBag.alert.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3 style="color: @ViewBag.alert.Color">@ViewBag.alert.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="close2" class="btn btn-@ViewBag.alert.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal -->
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script>
+        $().ready(function () {
+            $('#myTable').DataTable({
+                "columnDefs": [
+                    {
+                        "targets": [0],
+                        "visible": false,
+                        "searchable": false
+                    }
+                ]
+            });
+            ///////
+            var table = $('#myTable').DataTable();
+            var data = "";
+
+            $("#id").val("");
+            $("#empID").val("");
+            $("#empName").val("");
+            //$("#appRem").val("");
+            //$("#UserName").val("");
+            //$("#UserType").val("");
+
+            $('#myTable tbody').on('click', 'tr', function () {
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                }
+                else {
+                    table.$('tr.selected').removeClass('selected');
+                    $(this).addClass('selected');
+                }
+                data = table.row(this).data();
+
+                //$("#LogInId").val(data[1]);
+                //$("#UserName").val(data[2]);
+                //$("#UserType").val(data[3]);
+
+                $("#id").val(data[0]);
+                $("#empID").val(data[1]);
+                $("#empName").val(data[2]);
+            });
+
+            //$('#button').click( function () {
+            //    table.row('.selected').remove().draw(false);
+            //} );
+            ////////
+        });
+    </script>
+
+    @if (ViewBag.alert != null)
+    {
+        <script>
+            $(window).on('load', function () {
+                $('#myModal').modal('show');
+                $('#id01').style.display = 'block';
+            });
+
+            //$(document).ready(function(){
+            //    $("input[type=text]").each(function(){
+            //        $(this).val("");
+            //    });
+            //});
+        </script>
+    }
+    @*<script src="~/Scripts/bootstrap.min.js"></script>*@
+    <script>
+        $(document).ready(function () {
+            $("div").removeClass("container");
+        });
+
+    </script>
+
+}

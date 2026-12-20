@@ -1,0 +1,219 @@
+﻿@model HRMApp.Models.Movement
+
+@{
+    ViewBag.Title = "Save";
+}
+
+<link href="~/Content/bootstrap-datepicker.min.css" rel="stylesheet" />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h3 class="w3-center w3-blue-gray w3-card">New Movement</h3>
+        <div class="row">
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EnrollNo, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(model => model.EnrollNo, new { @class = "form-control",id="eid", autofocus = "autofocus" })
+                    @*<input type="text" name="EnrollNo" class="form-control" id="eid" autofocus>*@
+                    @Html.ValidationMessageFor(model => model.EnrollNo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvFrom, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.RcvFrom, new SelectList(ViewBag.userList, "UserId", "UserName"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.RcvFrom, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvNote, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.RcvNote, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.RcvNote, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvSts, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.RcvSts, new SelectList(ViewBag.stsList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.RcvSts, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvReason, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.RcvReason, new SelectList(ViewBag.reasonList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.RcvReason, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.RcvDate, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.RcvDate, new { @class = "form-control", id = "RcvDate" })
+                        @Html.ValidationMessageFor(model => model.RcvDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentTo, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentTo, new SelectList(ViewBag.userList, "UserId", "UserName"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentTo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentNote, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.SentNote, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentNote, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentSts, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentSts, new SelectList(ViewBag.stsList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentSts, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentReason, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.DropDownListFor(model => model.SentReason, new SelectList(ViewBag.reasonList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SentReason, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SentDate, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.SentDate, new { @class = "form-control", id = "SentDate" })
+                        @Html.ValidationMessageFor(model => model.SentDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EnrollSts, new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.EnrollSts, new SelectList(ViewBag.enrollstsList, "Item", "Item"), "-- Select --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.EnrollSts, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-5 col-md-10">
+                    <input type="submit" value="Save" class="w3-btn w3-blue-gray w3-round w3-hover-blue" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+}
+
+@if (ViewBag.alert2 != null)
+{
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header alert-@ViewBag.alert.Type">
+                    <button id="close1" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">@ViewBag.alert.Type</h4>
+                </div>
+                <div class="modal-body text-center">
+                    <h3 style="color: @ViewBag.alert.Color">@ViewBag.alert.Message</h3>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="close2" class="btn btn-@ViewBag.alert.Type" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Modal -->
+}
+
+@if (ViewBag.alert != null)
+{
+    <div class="form-group alert alert-@ViewBag.alert.Type alert-dismissable fade in" id="alertbox" style="width: 50%">
+        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+        <strong>@ViewBag.alert.Type! &nbsp; @ViewBag.eid &nbsp; @ViewBag.alert.Message </strong>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/Scripts/DataTables/jquery.dataTables.min.js"></script>
+
+    <script>
+        $().ready(function () {
+            $("#RcvDate").datepicker({
+                format: "dd-M-yyyy",
+                weekStart: 0,
+                todayBtn: "linked",
+                daysOfWeekHighlighted: "5,6",
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            $("#SentDate").datepicker({
+                format: "dd-M-yyyy",
+                weekStart: 0,
+                todayBtn: "linked",
+                daysOfWeekHighlighted: "5,6",
+                autoclose: true,
+                todayHighlight: true
+            });
+
+            @*$("#RcvDate").val("@DateTime.Today.ToString("dd-MMM-yyyy")");
+            $("#SentDate").val("@DateTime.Today.ToString("dd-MMM-yyyy")");*@
+
+            //$('#eid').focus();
+            $("#eid").val("");
+            ////$('#alertbox').hide(2000);
+
+                //document.getElementById("#eid").focus();
+                //document.getElementById("eid").val("ds");
+
+        });
+    </script>
+
+    @if (ViewBag.alert != null)
+    {
+        <script>
+            $(window).on('load', function () {
+                $('#myModal').modal('show');
+                $('#id01').style.display = 'block';
+            });
+
+                    //window.loaded = function() {
+                    //    document.getElementById("eid").focus();
+                    //};
+
+        </script>
+
+    }
+}

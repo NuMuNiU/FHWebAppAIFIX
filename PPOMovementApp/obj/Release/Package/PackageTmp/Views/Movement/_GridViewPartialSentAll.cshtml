@@ -1,0 +1,64 @@
+
+@{
+    var grid = Html.DevExpress().GridView(settings =>
+    {
+        settings.Name = "GridViewSentAll";
+        settings.CallbackRouteValues = new { Controller = "Movement", Action = "GridViewPartialSentAll" };
+
+//settings.CommandColumn.Visible = true;
+
+settings.KeyFieldName = "MoveId";
+
+        settings.SettingsPager.Visible = true;
+        settings.Settings.ShowGroupPanel = true;
+        settings.Settings.ShowFilterRow = true;
+        settings.SettingsBehavior.AllowSelectByRowClick = true;
+
+//////////////
+settings.CommandColumn.Visible = true;
+        settings.CommandColumn.ShowSelectCheckbox = true;
+        settings.CommandColumn.ShowClearFilterButton = true;
+        settings.CommandColumn.SelectAllCheckboxMode = GridViewSelectAllCheckBoxMode.AllPages;
+///////////////
+
+/////
+settings.SettingsSearchPanel.Visible = true;
+        settings.Settings.ShowHeaderFilterButton = true;
+        settings.Settings.ShowFilterRowMenu = true;
+/////
+
+settings.SettingsAdaptivity.AdaptivityMode = GridViewAdaptivityMode.Off;
+        settings.SettingsAdaptivity.AdaptiveColumnPosition = GridViewAdaptiveColumnPosition.Right;
+        settings.SettingsAdaptivity.AdaptiveDetailColumnCount = 1;
+        settings.SettingsAdaptivity.AllowOnlyOneAdaptiveDetailExpanded = false;
+        settings.SettingsAdaptivity.HideDataCellsAtWindowInnerWidth = 0;
+
+        settings.Columns.Add("MoveId").Visible = false;
+        settings.Columns.Add("EnrollNo");
+        settings.Columns.Add("SentByName");
+        settings.Columns.Add("SentDate");
+        settings.Columns.Add("SentNote");
+        settings.Columns.Add("SentSts");
+        settings.Columns.Add("SentReason");
+        settings.Columns.Add("EnrollSts");
+
+
+        settings.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "EnrollNo");
+        settings.Settings.ShowGroupPanel = true;
+
+        settings.TotalSummary.Add(DevExpress.Data.SummaryItemType.Count, "EnrollNo");
+        settings.Settings.ShowFooter = true;
+
+        //settings.ClientSideEvents.SelectionChanged = "SelectionChanged";
+        settings.ClientSideEvents.SelectionChanged = "function(s,e){ s.GetSelectedFieldValues('MoveId', OnGetValues); }";
+        settings.ClientSideEvents.FocusedRowChanged = "function(s,e){ s.GetSelectedFieldValues('MoveId', OnGetValues); }";
+
+
+    });
+    if (ViewData["EditError"] != null)
+    {
+        grid.SetEditErrorText((string)ViewData["EditError"]);
+    }
+}
+@grid.Bind(Model).GetHtml()
+

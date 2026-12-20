@@ -1,0 +1,94 @@
+﻿@using System.Web.UI.WebControls
+@model IEnumerable<HRMApp.Models.ViewModels.ViewMovement>
+
+@{
+    ViewBag.Title = "Movement List";
+}
+
+<h2>Movement List</h2>
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>
+
+@*@Html.DevExpress().GetStyleSheets(
+        new StyleSheet { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new StyleSheet { ExtensionSuite = ExtensionSuite.Editors },
+        new StyleSheet { ExtensionSuite = ExtensionSuite.GridView }
+        )
+    @Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.NavigationAndLayout },
+        new Script { ExtensionSuite = ExtensionSuite.Editors },
+        new Script { ExtensionSuite = ExtensionSuite.GridView }
+        )*@
+
+@Html.DevExpress().GetStyleSheets(
+        new StyleSheet { ExtensionSuite = ExtensionSuite.GridView }
+        )
+@Html.DevExpress().GetScripts(
+        new Script { ExtensionSuite = ExtensionSuite.GridView }
+        )
+
+@* Column Choose *@
+<script>
+    function onShowChooserClick(s, e) {
+        UpdateCustomizationWindowVisibility();
+    }
+    function grid_CustomizationWindowCloseUp(s, e) {
+        UpdateButtonText();
+    }
+    function UpdateCustomizationWindowVisibility() {
+        if (grid.IsCustomizationWindowVisible())
+            grid.HideCustomizationWindow();
+        else
+            grid.ShowCustomizationWindow();
+        UpdateButtonText();
+    }
+    function UpdateButtonText() {
+        var text = grid.IsCustomizationWindowVisible() ? "Hide" : "Show";
+        text += " Column Chooser";
+        btShowColumnChooser.SetText(text);
+    }
+</script>
+
+
+@Html.DevExpress().Button(s =>
+{
+    s.Name = "ButtonCollapse";
+    s.Text = "Collapse All Rows";
+    s.Width = Unit.Pixel(180);
+    s.UseSubmitBehavior = false;
+    s.ClientSideEvents.Click = "function() { grid.CollapseAll() }";
+}).GetHtml()
+@Html.DevExpress().Button(s =>
+{
+    s.Name = "ButtonExpand";
+    s.Text = "Expand All Rows";
+    s.Width = Unit.Pixel(180);
+    s.UseSubmitBehavior = false;
+    s.ClientSideEvents.Click = "function() { grid.ExpandAll() }";
+}).GetHtml()
+@Html.DevExpress().Button(settings =>
+               {
+                   settings.Name = "btShowColumnChooser";
+                   settings.Text = "Show Column Chooser";
+                   settings.ClientSideEvents.Click = "function (s, e) { onShowChooserClick(s,e); }";
+               }).GetHtml()
+@* Column Choose *@
+
+@using (Html.BeginForm())
+{
+    @Html.Action("MyRcvGridViewPartial")
+    @*@Html.Partial("_GridViewPartial", Model);*@
+
+
+}
+
+
+@section scripts
+{
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("div").removeClass("container");
+        });
+    </script>
+}

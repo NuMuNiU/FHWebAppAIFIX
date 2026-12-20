@@ -1,0 +1,76 @@
+﻿@model IEnumerable<HRMApp.Models.TblLvApp>
+
+@{
+    ViewBag.Title = "My Leave Applications";
+}
+
+<h2>My Leave Applications</h2>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ApFrmDt)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ApToDt)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ApDay)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.LRes)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IssYN)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AppYN)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.InputYN)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Status)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.ApFrmDt)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ApToDt)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ApDay)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LRes)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IssYN)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.AppYN)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.InputYN)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Status)
+        </td>
+        @*<td>
+            @Html.ActionLink("Delete", "Delete", new { id=item.ID })
+        </td>*@
+    </tr>
+}
+
+</table>
